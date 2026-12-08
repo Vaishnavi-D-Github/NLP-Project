@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Mindful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f8fafc;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .nav-user-menu {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      background: #0d9488;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      color: #ef4444;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      flex: 1;
+    }
+
+    /* Welcome Hero Card */
+    .hero-card {
+      background: radial-gradient(circle at 10% 20%, rgba(204, 251, 241, 0.9) 0%, rgba(224, 231, 255, 0.85) 90%);
+      border-radius: 28px;
+      padding: 2.4rem 2.8rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #475569;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .hero-affirmation {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #0f766e;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-graphic {
+      font-size: 5rem;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+      animation: gentleBob 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Grid of Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 1.8rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      border-color: #cbd5e1;
+    }
+
+    .card-icon-wrapper {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .icon-chat { background: #e0f2fe; color: #0284c7; }
+    .icon-sched { background: #fef3c7; color: #d97706; }
+    .icon-routine { background: #dcfce7; color: #16a34a; }
+    .icon-habit { background: #fce7f3; color: #db2777; }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.55;
+      margin-bottom: 1.4rem;
+      flex: 1;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0d9488;
+      transition: gap 0.2s ease;
+    }
+
+    .feature-card:hover .card-action {
+      gap: 10px;
+    }
+
+    /* Helpline Support Callout */
+    .support-callout {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid #fed7aa;
+      background: linear-gradient(135deg, #fffbeb, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.06);
+    }
+
+    .support-text {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .support-icon {
+      font-size: 2rem;
+    }
+
+    .support-title {
+      font-weight: 700;
+      color: #9a3412;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .support-desc {
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .support-numbers {
+      display: flex;
+      gap: 10px;
+    }
+
+    .badge-emergency {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .hero-card {
+        padding: 1.8rem;
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-graphic {
+        display: none;
+      }
+      .support-callout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="nav-brand">
+      <div class="nav-brand-icon">🌱</div>
+      <span>Mindful</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('dashboard') }}" class="nav-link active">Dashboard</a>
+      <a href="{{ url_for('chatbot') }}" class="nav-link">AI Companion</a>
+      <a href="{{ url_for('scheduler_dashboard') }}" class="nav-link">Scheduler</a>
+      <a href="{{ url_for('routine_dashboard') }}" class="nav-link">Routine</a>
+      <a href="{{ url_for('habit_dashboard') }}" class="nav-link">Habits</a>
+    </nav>
+
+    <div class="nav-user-menu">
+      <div class="user-pill">
+        <div class="user-avatar">{{ username[0] if username else 'U' }}</div>
+        <span>{{ username }}</span>
+      </div>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-container">
+    
+    <!-- Welcome Hero -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <h1>Welcome, {{ username }}! ✨</h1>
+        <p>How are you feeling today? Take things one breath and one step at a time. Your mental wellness space is ready whenever you need it.</p>
+        <div class="hero-affirmation">
+          <span>🌟</span> "Small progress each day adds up to big results."
+        </div>
+      </div>
+      <div class="hero-graphic">🌿</div>
+    </section>
+
+    <h2 class="section-title">Your Wellness Center</h2>
+
+    <!-- Feature Cards Grid -->
+    <div class="features-grid">
+
+      <!-- AI Chatbot Card -->
+      <a href="{{ url_for('chatbot') }}" class="feature-card">
+        <div class="card-icon-wrapper icon-chat">💬</div>
+        <h3>AI Companion</h3>
+        <p>A safe, compassionate space to vent, seek guidance, practice mindfulness, or talk through stress.</p>
+        <div class="card-action">
+          <span>Start Conversation</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- Scheduler Card -->
+      <a href="{{ url_for('scheduler_dashboard') }}" class="feature-card">
+        <div class="card-icon-wrapper icon-sched">📅</div>
+        <h3>Task Scheduler</h3>
+        <p>Plan upcoming tasks, deadlines, and milestones with dates and times so nothing weighs heavily on your mind.</p>
+        <div class="card-action">
+          <span>Manage Schedule</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- Routine Checker Card -->
+      <a href="{{ url_for('routine_dashboard') }}" class="feature-card">
+        <div class="card-icon-wrapper icon-routine">✨</div>
+        <h3>Routine Checker</h3>
+        <p>Follow a structured daily flow from morning to evening. Check off tasks and reset daily with peace of mind.</p>
+        <div class="card-action">
+          <span>Check Daily Routine</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- Habit Tracker Card -->
+      <a href="{{ url_for('habit_dashboard') }}" class="feature-card">
+        <div class="card-icon-wrapper icon-habit">🔥</div>
+        <h3>Habit Tracker</h3>
+        <p>Nurture positive habits, track consecutive daily streaks, and build rewarding wellness momentum.</p>
+        <div class="card-action">
+          <span>Track Habits</span>
+          <span>→</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Helpline Support Callout -->
+    <div class="support-callout">
+      <div class="support-text">
+        <div class="support-icon">🤝</div>
+        <div>
+          <div class="support-title">Need Immediate Support?</div>
+          <div class="support-desc">Remember, you are never alone. Professional support and confidential crisis counselors are always available.</div>
+        </div>
+      </div>
+      <div class="support-numbers">
+        <span class="badge-emergency">Emergency: 112 (India) / 911 (US)</span>
+        <span class="badge-emergency">Tele-MANAS: 14416</span>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Companion | Mindful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f8fafc;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .nav-user-menu {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      background: #0d9488;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      color: #ef4444;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    /* Chat Layout */
+    .chat-wrapper {
+      max-width: 920px;
+      width: 100%;
+      margin: 1.5rem auto 2rem;
+      padding: 0 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 130px);
+      min-height: 540px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 1.2rem 1.6rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bot-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bot-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .bot-info h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .bot-info p {
+      font-size: 0.8rem;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .model-badge {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Message list */
+    #chat {
+      flex: 1;
+      padding: 1.8rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 80%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .msg-row.bot .msg-avatar {
+      background: #0d9488;
+      color: white;
+    }
+
+    .msg-row.user .msg-avatar {
+      background: #6366f1;
+      color: white;
+    }
+
+    .msg-bubble {
+      padding: 0.9rem 1.25rem;
+      border-radius: 20px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .msg-row.bot .msg-bubble {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    .msg-time {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 4px;
+      display: block;
+      text-align: right;
+    }
+
+    .msg-row.user .msg-time {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: none;
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      border-bottom-left-radius: 4px;
+      padding: 0.8rem 1.2rem;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      background: #0d9488;
+      border-radius: 50%;
+      animation: pulseDot 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulseDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* Quick prompt suggestions */
+    .quick-prompts {
+      padding: 0.6rem 1.4rem;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .prompt-chip {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .prompt-chip:hover {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0d9488;
+    }
+
+    /* Chat Input Form */
+    .chat-input-area {
+      padding: 1rem 1.4rem;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-box {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.25s ease;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .input-box:focus {
+      border-color: #0d9488;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+
+    .btn-send {
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-send:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+    }
+
+    /* Crisis Modal */
+    .crisis-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .crisis-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.2rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      border: 2px solid #fecaca;
+      box-shadow: 0 25px 50px -12px rgba(220, 38, 38, 0.25);
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .crisis-icon {
+      font-size: 3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .crisis-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #b91c1c;
+      margin-bottom: 0.6rem;
+    }
+
+    .crisis-message {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .crisis-helplines {
+      background: #fef2f2;
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .crisis-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #fca5a5;
+      font-size: 0.9rem;
+    }
+    .crisis-item:last-child { border-bottom: none; }
+    .crisis-item strong { color: #991b1b; }
+
+    .btn-crisis-close {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-crisis-close:hover { background: #b91c1c; }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 0.8rem 1rem; }
+      .chat-wrapper { margin: 0.5rem auto; }
+      .chat-card { height: calc(100vh - 100px); border-radius: 20px; }
+      .msg-row { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="nav-brand">
+      <div class="nav-brand-icon">🌱</div>
+      <span>Mindful</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+      <a href="{{ url_for('chatbot') }}" class="nav-link active">AI Companion</a>
+      <a href="{{ url_for('scheduler_dashboard') }}" class="nav-link">Scheduler</a>
+      <a href="{{ url_for('routine_dashboard') }}" class="nav-link">Routine</a>
+      <a href="{{ url_for('habit_dashboard') }}" class="nav-link">Habits</a>
+    </nav>
+
+    <div class="nav-user-menu">
+      <div class="user-pill">
+        <div class="user-avatar">{{ username[0] if username else 'U' }}</div>
+        <span>{{ username }}</span>
+      </div>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+    </div>
+  </header>
+
+  <!-- Chat Container -->
+  <main class="chat-wrapper">
+    <div class="chat-card">
+
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="bot-profile">
+          <div class="bot-avatar">🌱</div>
+          <div class="bot-info">
+            <h2>Mindful AI Companion</h2>
+            <p><span class="status-dot"></span> Online & Listening</p>
+          </div>
+        </div>
+        <div class="model-badge">LLaMA 3.2 • Private & Local</div>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chat">
+        <!-- Initial friendly welcome -->
+        <div class="msg-row bot">
+          <div class="msg-avatar">🌱</div>
+          <div class="msg-bubble">
+            Hello {{ username }}! 🌿 I am your Mindful companion. Whatever you are experiencing right now—stress, sadness, anxiety, or just need someone to talk to—I am here to listen with empathy and zero judgment. How are you feeling today?
+            <span class="msg-time" id="welcome-time">Just now</span>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typing">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+
+      <!-- Quick prompts -->
+      <div class="quick-prompts">
+        <div class="prompt-chip" onclick="usePrompt('I am feeling overwhelmed with my studies.')">📚 Overwhelmed with studies</div>
+        <div class="prompt-chip" onclick="usePrompt('Can you guide me through a 2-minute calming exercise?')">🧘 Guide a calming exercise</div>
+        <div class="prompt-chip" onclick="usePrompt('I had a really rough day and need to vent.')">🌧️ Had a rough day</div>
+        <div class="prompt-chip" onclick="usePrompt('How can I stay motivated to keep my daily habits?')">🔥 Staying motivated</div>
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="chat-input-area">
+        <input id="msg" class="input-box" type="text" placeholder="Share what's on your mind... (Press Enter to send)" autocomplete="off">
+        <button id="send" class="btn-send" title="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Crisis Intervention Modal -->
+  <div class="crisis-modal" id="crisisModal">
+    <div class="crisis-card">
+      <div class="crisis-icon">❤️🩹</div>
+      <h3 class="crisis-title">You Are Not Alone</h3>
+      <p class="crisis-message">
+        If you or someone you know is in immediate danger or going through a severe crisis, please reach out right now. There are compassionate people ready to support you 24/7.
+      </p>
+
+      <div class="crisis-helplines">
+        <div class="crisis-item">
+          <span>India Emergency:</span>
+          <strong>112</strong>
+        </div>
+        <div class="crisis-item">
+          <span>Tele-MANAS (India):</span>
+          <strong>14416 / 1800 891 4416</strong>
+        </div>
+        <div class="crisis-item">
+          <span>US & Canada Crisis Line:</span>
+          <strong>988 / 911</strong>
+        </div>
+        <div class="crisis-item">
+          <span>UK Emergency:</span>
+          <strong>999 / 111</strong>
+        </div>
+      </div>
+
+      <button class="btn-crisis-close" onclick="closeCrisisModal()">I Understand & Seek Help</button>
+    </div>
+  </div>
+
+  <script>
+    const session_id = "sess_" + Math.random().toString(36).slice(2, 9);
+    const chatBox = document.getElementById("chat");
+    const msgInput = document.getElementById("msg");
+    const sendBtn = document.getElementById("send");
+    const typingIndicator = document.getElementById("typing");
+
+    function formatTime() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    document.getElementById("welcome-time").textContent = formatTime();
+
+    function usePrompt(text) {
+      msgInput.value = text;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const msg = msgInput.value.trim();
+      if (!msg) return;
+
+      // Append user message
+      appendMessage(msg, "user");
+      msgInput.value = "";
+      msgInput.focus();
+
+      // Show typing indicator & scroll
+      showTyping(true);
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: session_id, message: msg })
+        });
+
+        const data = await res.json();
+        showTyping(false);
+
+        appendMessage(data.reply, "bot");
+
+        if (data.tag === "suicidal") {
+          openCrisisModal();
+        }
+      } catch (err) {
+        showTyping(false);
+        appendMessage("I'm having a little trouble connecting right now. Please take a deep breath and let's try again in a moment.", "bot");
+      }
+    }
+
+    function appendMessage(text, role) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      const avatar = document.createElement("div");
+      avatar.className = "msg-avatar";
+      avatar.textContent = role === "bot" ? "🌱" : "👤";
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "msg-time";
+      timeSpan.textContent = formatTime();
+      bubble.appendChild(timeSpan);
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+
+      // Insert before typing indicator
+      chatBox.insertBefore(row, typingIndicator);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function showTyping(show) {
+      typingIndicator.style.display = show ? "flex" : "none";
+      if (show) {
+        chatBox.appendChild(typingIndicator);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+
+    function openCrisisModal() {
+      document.getElementById("crisisModal").style.display = "flex";
+    }
+
+    function closeCrisisModal() {
+      document.getElementById("crisisModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
