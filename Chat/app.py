@@ -67,7 +67,9 @@ def register():
 
         if users.find_one({"username": username}):
             error = "Username already exists!"
-            return redirect(url_for("register"))
+            # Keep the validation message on the same response. Redirecting here
+            # discarded the local error value, leaving the registration page blank.
+            return render_template("register.html", error=error)
 
         hashed_pw = bcrypt.generate_password_hash(password).decode("utf-8")
         users.insert_one({"username": username, "password": hashed_pw})
@@ -87,7 +89,9 @@ def login():
         if user and bcrypt.check_password_hash(user["password"], password):
             session["user_id"] = str(user["_id"])
             session["username"] = username
-            return render_template("dashboard.html", username=session["username"])
+            # Use Post/Redirect/Get so the URL matches the page and refresh does
+            # not resubmit credentials.
+            return redirect(url_for("dashboard"))
         else:
             error = "Invalid Credentials!"
     return render_template("login.html", error=error)
